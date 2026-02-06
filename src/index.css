@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Celebrity Task Tracker Design System
+   Inspired by luxury brands - elegant, bold, sophisticated */
+
+@layer base {
+
+  :root {
+    /* Luxury Light Theme - Warm Cream & Gold */
+    --background: 45 30% 97%;
+    --foreground: 30 10% 15%;
+
+    --card: 45 25% 99%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 45 25% 99%;
+    --popover-foreground: 30 10% 15%;
+
+    /* Rich Gold Primary */
+    --primary: 38 80% 50%;
+    --primary-foreground: 30 10% 10%;
+
+    /* Soft Cream Secondary */
+    --secondary: 40 20% 94%;
+    --secondary-foreground: 30 10% 20%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 30 10% 45%;
+
+    /* Warm Gold Accent */
+    --accent: 38 70% 55%;
+    --accent-foreground: 30 10% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 10% 10%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 90%;
+    --ring: 38 80% 50%;
+
+    --radius: 0.75rem;
+
+    /* Glass Effect */
+    --glass: 45 25% 99% / 0.8;
+    --glass-border: 40 20% 88% / 0.5;
+
+    /* Sidebar */
+    --sidebar-background: 40 20% 96%;
+    --sidebar-foreground: 30 10% 25%;
+    --sidebar-primary: 38 80% 50%;
+    --sidebar-primary-foreground: 30 10% 10%;
+    --sidebar-accent: 40 25% 92%;
+    --sidebar-accent-foreground: 30 10% 20%;
+    --sidebar-border: 40 20% 88%;
+    --sidebar-ring: 38 80% 50%;
+
+    /* Chart Colors */
+    --chart-1: 38 80% 50%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 220 70% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 0 72% 51%;
+  }
+
+  .dark {
+    /* Luxury Dark Theme - Deep Charcoal & Gold */
+    --background: 240 10% 8%;
+    --foreground: 45 20% 95%;
+
+    --card: 240 10% 11%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 240 10% 11%;
+    --popover-foreground: 45 20% 95%;
+
+    /* Rich Gold Primary */
+    --primary: 38 80% 55%;
+    --primary-foreground: 240 10% 8%;
+
+    /* Deep Charcoal Secondary */
+    --secondary: 240 8% 16%;
+    --secondary-foreground: 45 20% 90%;
+
+    --muted: 240 8% 18%;
+    --muted-foreground: 45 10% 60%;
+
+    /* Warm Gold Accent */
+    --accent: 38 75% 50%;
+    --accent-foreground: 240 10% 8%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 240 10% 8%;
+
+    --border: 240 8% 20%;
+    --input: 240 8% 18%;
+    --ring: 38 80% 55%;
+
+    /* Glass Effect */
+    --glass: 240 10% 12% / 0.85;
+    --glass-border: 240 8% 25% / 0.5;
+
+    /* Sidebar */
+    --sidebar-background: 240 10% 10%;
+    --sidebar-foreground: 45 20% 90%;
+    --sidebar-primary: 38 80% 55%;
+    --sidebar-primary-foreground: 240 10% 8%;
+    --sidebar-accent: 240 8% 15%;
+    --sidebar-accent-foreground: 45 20% 90%;
+    --sidebar-border: 240 8% 18%;
+    --sidebar-ring: 38 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+
+  /* Glass Card Effect */
+  .glass-card {
+    @apply backdrop-blur-xl border;
+    background: hsl(var(--glass));
+    border-color: hsl(var(--glass-border));
+  }
+
+  /* Luxury Button Variants */
+  .btn-luxury {
+    @apply relative overflow-hidden bg-primary text-primary-foreground font-medium px-6 py-3 rounded-lg transition-all duration-300;
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.3);
+  }
+
+  .btn-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px hsl(var(--primary) / 0.4);
+  }
+
+  .btn-luxury::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+    transition: transform 0.6s ease;
+  }
+
+  .btn-luxury:hover::before {
+    transform: translateX(100%);
+  }
+
+  /* Gold Gradient Text */
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600;
+  }
+
+  /* Premium Card Hover */
+  .premium-card {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px hsl(var(--foreground) / 0.1);
+  }
+
+  /* Elegant Input */
+  .input-elegant {
+    @apply bg-transparent border-b-2 border-border/50 focus:border-primary transition-colors duration-300 outline-none px-0 py-3;
+  }
+
+  /* Priority Badges */
+  .priority-high {
+    @apply bg-destructive/15 text-destructive border border-destructive/30;
+  }
+
+  .priority-medium {
+    @apply bg-warning/15 text-warning border border-warning/30;
+  }
+
+  .priority-low {
+    @apply bg-success/15 text-success border border-success/30;
+  }
+
+  /* Status Indicator */
+  .status-dot {
+    @apply w-2 h-2 rounded-full animate-pulse;
+  }
+
+  /* Scan Animation */
+  .scan-line {
+    @apply absolute left-0 right-0 h-1 bg-primary/80 z-20;
+    box-shadow: 0 0 15px hsl(var(--primary));
+    animation: scan 3s ease-in-out infinite;
+  }
+
+  @keyframes scan {
+
+    0%,
+    100% {
+      top: 0%;
+    }
+
+    50% {
+      top: 100%;
+    }
+  }
+
+  /* Pulse Glow */
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 15px hsl(var(--primary) / 0.2);
+    }
+
+    50% {
+      box-shadow: 0 0 35px hsl(var(--primary) / 0.6);
+    }
+  }
+
+  /* Scrollbar Styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-muted/30 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-primary/40 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/60;
+  }
+}
+
+@layer utilities {
+
+  /* Shimmer Animation */
+  .shimmer {
+    background: linear-gradient(90deg,
+        hsl(var(--muted)) 0%,
+        hsl(var(--background)) 50%,
+        hsl(var(--muted)) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* Float Animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Glow Effect */
+  .glow-primary {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.3);
+  }
+
+  .glow-success {
+    box-shadow: 0 0 20px hsl(var(--success) / 0.3);
+  }
+
+  /* Fade In Animation */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide In Animation */
+  .animate-slide-in {
+    animation: slideIn 0.4s ease-out forwards;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Scale In Animation */
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Bounce In Animation */
+  .animate-bounce-in {
+    animation: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  @keyframes bounceIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Progress Bar Animation */
+  .progress-animate {
+    animation: progressGrow 1s ease-out forwards;
+  }
+
+  @keyframes progressGrow {
+    from {
+      width: 0%;
+    }
+  }
+
+  /* Stagger Children Animation */
+  .stagger-children>* {
+    opacity: 0;
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .stagger-children>*:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+
+  .stagger-children>*:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-children>*:nth-child(3) {
+    animation-delay: 0.15s;
+  }
+
+  .stagger-children>*:nth-child(4) {
+    animation-delay: 0.2s;
+  }
+
+  .stagger-children>*:nth-child(5) {
+    animation-delay: 0.25s;
+  }
+
+  .stagger-children>*:nth-child(6) {
+    animation-delay: 0.3s;
+  }
+
+  .stagger-children>*:nth-child(7) {
+    animation-delay: 0.35s;
+  }
+
+  .stagger-children>*:nth-child(8) {
+    animation-delay: 0.4s;
+  }
+}
